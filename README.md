@@ -34,3 +34,63 @@
   - Banco de dados.
   - Infraestrutura e suporte.
 - A certificação **AZ-900** é introdutória, mas abre caminho para especializações.
+
+---
+---
+
+# 📒 Anotações – Benefícios da Nuvem e SLA
+
+## 🔹 Conceito de SLA (Service Level Agreement)
+- Acordo de nível de serviço que define **tempo aceitável de inatividade**.
+- Importante para entender a **disponibilidade** que será entregue por cada recurso.
+- Não existe SLA de 100% → sempre haverá possibilidade de indisponibilidade.
+
+## 🔹 Exemplos de SLA e indisponibilidade
+
+| SLA (%)   | Indisponibilidade por Semana | Indisponibilidade por Mês | Indisponibilidade por Ano |
+|-----------|-------------------------------|----------------------------|----------------------------|
+| 99%       | ~1,68 horas                   | ~7,2 horas                 | ~3,65 dias                 |
+| 99,9%     | ~10,1 minutos                 | ~43 minutos                | ~8,76 horas                |
+| 99,99%    | ~1 minuto                     | ~4,3 minutos               | ~52 minutos                |
+| 99,9999%  | ~0,01 minuto (6s)             | ~0,26 minutos              | ~31 segundos               |
+
+📌 **Regra prática**: quanto mais *“noves”*, menor a indisponibilidade.
+
+## 🔹 Responsabilidade da Microsoft
+- Recursos **nativos** (ex.: Entra ID) → SLA garantido, com **ressarcimento** em caso de falha.
+- Recursos **criados manualmente** (ex.: VMs sem redundância) → SLA depende da configuração feita e pode **não ter ressarcimento**.
+
+## 🔹 Implicações para Arquitetos
+- Sempre questionar **qual SLA é necessário** antes de desenhar a solução.
+- SLA influencia:
+  - Arquitetura.
+  - Estrutura de comunicação.
+  - Custos do projeto.
+- Projetos de **teste** → podem usar SLA mais baixo (mais barato).
+- Projetos **críticos** → precisam de SLA mais alto (mais recursos).
+
+## 🔹 Estratégias de Disponibilidade no Azure
+- **Zonas de disponibilidade** → VMs replicadas em zonas físicas diferentes.
+- **Conjuntos de disponibilidade** → resiliência contra falhas e manutenções.
+- Portal do Azure → fornece explicações e links para documentação.
+
+## 🔹 Replicação de Armazenamento
+- **LRS** (Locally Redundant Storage).  
+- **ZRS** (Zone-Redundant Storage).  
+- **GRS** (Geo-Redundant Storage).  
+- **RA-GRS** (Read-Access Geo-Redundant Storage).  
+
+📌 Quanto mais replicação → maior disponibilidade e resiliência, mas **maior custo**.
+
+## 🔹 Considerações de Custo
+- Alta disponibilidade impacta diretamente no **orçamento**.
+- Projetos sem alinhamento de SLA e custo podem gerar insatisfação da gestão.
+- Sempre alinhar: **qual o propósito do recurso? Produção, teste ou avaliação?**
+
+## 🔹 Dica para Provas e Certificações
+- Questões comuns: comparar SLAs diferentes.  
+- **Regra simples**: *mais noves = menos tempo indisponível*.
+
+---
+
+👉 **Resumo**: Conhecer SLAs, opções de disponibilidade e replicação é essencial para projetar soluções na nuvem que equilibrem **custo, resiliência e necessidade do negócio**.
