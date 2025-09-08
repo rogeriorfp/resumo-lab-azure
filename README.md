@@ -94,3 +94,61 @@
 ---
 
 👉 **Resumo**: Conhecer SLAs, opções de disponibilidade e replicação é essencial para projetar soluções na nuvem que equilibrem **custo, resiliência e necessidade do negócio**.
+
+---
+---
+
+# 📒 Anotações – Tipos de Serviço de Nuvem
+
+## 🔹 Modelos de Serviço de Nuvem
+- **IaaS (Infraestrutura como Serviço)** → mais responsabilidade do cliente (manutenção, ajustes, configurações).  
+- **PaaS (Plataforma como Serviço)** → equilíbrio de responsabilidades.  
+- **SaaS (Software como Serviço)** → menos responsabilidade do cliente, maior simplicidade.
+
+---
+
+## 🔹 Criação de Máquina Virtual (VM)
+- **Escolha da imagem** (ex.: Windows Server 2019).  
+- **Modelo de cobrança**: *Pay-as-you-go*.  
+- **Responsabilidade do cliente**:
+  - Configuração de discos adicionais.
+  - Rede (endereçamento, exposição à internet).
+  - Gerenciamento (proteção, desligamento automático).
+  - Backup e políticas de segurança.
+- **Observação**: criar VM não é apenas “colocar nome e usuário” → várias opções precisam ser configuradas.  
+- **Dica**: explorar o portal antes de ir direto para código → ajuda a compreender melhor cenários reais.
+
+---
+
+## 🔹 Criação de Banco de Dados SQL
+- Configurações iniciais:
+  - **Assinatura**.
+  - **Grupo de recursos**.
+  - **Nome do banco de dados**.
+  - **Servidor lógico** (nome, localização, método de autenticação).
+- Configuração de **redundância** → relacionado ao **SLA**.
+- O portal já exibe **previsão de custo mensal** com base nas escolhas feitas.
+
+---
+
+## 🔹 Estimativas de Custos
+- **Calculadora do Azure**:
+  - Permite simular uso de recursos.
+  - Gera previsão detalhada de custos.
+  - Exporta para **Excel** → útil para apresentar a clientes.
+- Importante para alinhar **necessidades do projeto** com **orçamento disponível**.
+
+---
+
+## 🔹 Relação SLA x Modelo de Serviço
+- Quanto mais você gerencia → **menor o SLA garantido pela Microsoft**.
+- **IaaS** → mais esforço do cliente, mais controle.  
+- **PaaS** → equilíbrio entre responsabilidades.  
+- **SaaS** → menos esforço, mais simplicidade, maior cobertura da Microsoft.  
+
+---
+
+👉 **Resumo**:  
+- VM e Banco de Dados no Azure trazem muitas opções de configuração → responsabilidade varia conforme o modelo de serviço (IaaS, PaaS, SaaS).  
+- Custos e SLA estão diretamente ligados às escolhas de configuração.  
+- Antes de criar recursos em produção → alinhar responsabilidade, disponibilidade e orçamento.
